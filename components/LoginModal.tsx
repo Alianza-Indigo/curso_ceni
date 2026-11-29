@@ -8,7 +8,7 @@ export default function LoginModal({
   open,
   onClose,
   action = signInGoogleAction,
-  titulo = "Ingresa al Curso CENI",
+  titulo = "Ingresa al CENI-035",
   descripcion = "Inicia sesión para guardar tu progreso, tus resultados y obtener tu constancia al aprobar el examen final.",
 }: {
   open: boolean;

@@ -126,7 +126,7 @@ export default function Landing() {
               <Brain className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-none">
-              <span className="block text-xl font-black tracking-tight">CENI</span>
+              <span className="block text-xl font-black tracking-tight">CENI-035</span>
               <span className="block text-[9px] font-semibold uppercase tracking-wide text-white/60">
                 Alianza Índigo Neurodivergente A.C.
               </span>
@@ -174,7 +174,7 @@ export default function Landing() {
               Curso en línea · 100% asincrónico
             </span>
             <h1 className="mt-5 font-serif text-4xl font-black leading-[1.05] text-[#140a3f] sm:text-5xl">
-              Certificación CENI: Neuroinclusión Laboral y{" "}
+              CENI-035: Neuroinclusión Laboral y{" "}
               <span className="text-[#6d28d9]">Cumplimiento NOM-035</span>
             </h1>
             <p className="mt-4 max-w-xl text-lg text-[#4a4568]">
@@ -244,7 +244,7 @@ export default function Landing() {
                 <span className="block text-xs font-black uppercase tracking-wide text-[#6d28d9]">
                   Certificación
                 </span>
-                <span className="block text-sm font-black text-[#140a3f]">CENI · Alianza Índigo</span>
+                <span className="block text-sm font-black text-[#140a3f]">CENI-035 · Alianza Índigo</span>
               </span>
             </div>
 
@@ -373,7 +373,7 @@ export default function Landing() {
             <p className="text-xs font-black uppercase tracking-wide text-[#dda632]">
               ¿Buscas la formación profesional?
             </p>
-            <p className="mt-1 font-serif text-2xl font-black">Diplomado NOM-035 ND</p>
+            <p className="mt-1 font-serif text-2xl font-black">Diplomado CENI-035</p>
             <p className="mt-1 max-w-xl text-sm text-white/75">
               226 horas para implementar la NOM-035 con enfoque de neurodivergencia: instrumentos,
               inspección STPS, práctica consultiva y constancia DC-3.

@@ -75,8 +75,8 @@ const PARA_QUIEN = [
 
 const FAQS = [
   {
-    q: "¿En qué se diferencia del Curso CENI?",
-    a: "El Curso CENI (17 h) es introductorio en neuroinclusión. Este Diplomado (226 h) forma especialistas para implementar la NOM-035 completa en organizaciones, con lente de neurodivergencia.",
+    q: "¿En qué se diferencia del CENI-035?",
+    a: "El CENI-035 (17 h) es introductorio en neuroinclusión. Este Diplomado (226 h) forma especialistas para implementar la NOM-035 completa en organizaciones, con lente de neurodivergencia.",
   },
   {
     q: "¿La constancia tiene valor oficial?",
@@ -112,7 +112,7 @@ export default function DiplomadoLanding({
               <Scale className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-none">
-              <span className="block text-lg font-black tracking-tight">Diplomado NOM-035 ND</span>
+              <span className="block text-lg font-black tracking-tight">Diplomado CENI-035</span>
               <span className="block text-[9px] font-semibold uppercase tracking-wide text-white/60">
                 Alianza Índigo Neurodivergente A.C.
               </span>
@@ -142,7 +142,7 @@ export default function DiplomadoLanding({
             Programa profesional · 100% en línea
           </span>
           <h1 className="mt-5 font-serif text-4xl font-black leading-[1.05] text-[#140a3f] sm:text-5xl">
-            Diplomado NOM-035 ND:{" "}
+            Diplomado CENI-035:{" "}
             <span className="text-[#6d28d9]">forma especialistas en riesgo psicosocial</span> con
             enfoque de neurodivergencia
           </h1>
@@ -323,7 +323,7 @@ export default function DiplomadoLanding({
         open={open}
         onClose={() => setOpen(false)}
         action={signInGoogleDiplomadoAction}
-        titulo="Ingresa al Diplomado NOM-035 ND"
+        titulo="Ingresa al Diplomado CENI-035"
         descripcion="Inicia sesión para acceder a los 23 módulos, tus evaluaciones y tu constancia."
       />
     </div>

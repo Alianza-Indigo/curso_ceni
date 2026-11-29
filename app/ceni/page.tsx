@@ -7,7 +7,7 @@ import { accesoSinRestriccion } from "@/lib/curso-acceso";
 import ReiniciarProgreso from "@/components/ReiniciarProgreso";
 import { CheckCircle2, Circle, Clock, ArrowRight, Award, Lock, ArrowLeft } from "lucide-react";
 
-export const metadata = { title: "Curso CENI · Mi progreso" };
+export const metadata = { title: "CENI-035 · Mi progreso" };
 
 export default async function DashboardCeni({
   searchParams,

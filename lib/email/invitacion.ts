@@ -5,11 +5,11 @@ function plantillaInvitacionHtml(urlInvitacion: string): string {
   return `
     <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; color: #070b2f;">
       <p style="font-size: 12px; font-weight: 900; text-transform: uppercase; color: #dda632;">
-        Curso CENI
+        CENI-035
       </p>
       <h1 style="font-size: 20px; margin: 8px 0 16px;">Te invitaron a certificarte</h1>
       <p style="font-size: 14px; line-height: 1.5;">
-        Tu empresa te invitó a tomar el Curso CENI — Certificación de Entornos Neuroinclusivos.
+        Tu empresa te invitó a tomar el CENI-035 — Certificación de Entornos Neuroinclusivos.
         Da clic en el siguiente enlace para comenzar:
       </p>
       <p style="margin: 24px 0;">
@@ -42,14 +42,14 @@ export async function enviarEmailInvitacion(params: {
   }
 
   const resend = new Resend(apiKey);
-  const remitente = process.env.RESEND_FROM_EMAIL ?? "Curso CENI <curso@alianzaindigo.org>";
+  const remitente = process.env.RESEND_FROM_EMAIL ?? "CENI-035 <curso@alianzaindigo.org>";
 
   const { error } = await resend.emails.send({
     from: remitente,
     to: params.email,
-    subject: "Te invitaron a certificarte en el Curso CENI",
+    subject: "Te invitaron a certificarte en el CENI-035",
     html: plantillaInvitacionHtml(params.urlInvitacion),
-    text: `Te invitaron a tomar el Curso CENI. Ingresa aquí: ${params.urlInvitacion} (el enlace expira en unos días).`,
+    text: `Te invitaron a tomar el CENI-035. Ingresa aquí: ${params.urlInvitacion} (el enlace expira en unos días).`,
   });
 
   if (error) {

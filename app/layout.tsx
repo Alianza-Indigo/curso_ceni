@@ -19,9 +19,10 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Curso CENI · Alianza Índigo Neurodivergente A.C.",
+  metadataBase: new URL("https://academia.ceni.lat"),
+  title: "CENI-035 · Alianza Índigo Neurodivergente A.C.",
   description:
-    "Curso interactivo de Certificación de Entornos Neuroinclusivos (CENI). No necesitas PARECER para SER.",
+    "Formación en neuroinclusión y NOM-035: curso introductorio y diplomado profesional con enfoque en neurodivergencia.",
 };
 
 export default async function RootLayout({
@@ -42,7 +43,7 @@ export default async function RootLayout({
           {children}
         </main>
         <footer className="border-t border-[#e5def4] bg-[#fbfaff] py-6 text-center text-xs text-[#6c6690]">
-          Alianza Índigo Neurodivergente A.C. · Curso CENI v1.0 — 2025 · &quot;No necesitas PARECER para SER&quot;
+          Alianza Índigo Neurodivergente A.C. · CENI-035 v1.0 — 2025 · &quot;No necesitas PARECER para SER&quot;
         </footer>
         {session?.user && <AsistenteChat />}
       </body>

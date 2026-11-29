@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   const cursoIdParam = new URL(request.url).searchParams.get("curso");
   const cursoId = cursoIdParam === "diplomado" ? "diplomado" : "ceni";
   const curso = getCurso(cursoId);
-  const nombreCurso = curso?.titulo ?? "Curso CENI";
+  const nombreCurso = curso?.titulo ?? "CENI-035";
   const duracion = curso?.duracion ?? "17 horas";
 
   const examen = await prisma.resultadoExamen.findUnique({

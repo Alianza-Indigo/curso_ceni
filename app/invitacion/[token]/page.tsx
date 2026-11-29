@@ -5,7 +5,7 @@ import { obtenerInvitacionPorToken, aceptarInvitacion } from "@/lib/invitaciones
 import { signInGoogleParaInvitacionAction, crearContrasenaYAceptarAction, signOutAction } from "@/app/actions/auth";
 import AceptarInvitacionForm from "@/components/AceptarInvitacionForm";
 
-export const metadata = { title: "Invitación al curso · Curso CENI" };
+export const metadata = { title: "Invitación al curso · CENI-035" };
 
 function Encabezado({ children }: { children: React.ReactNode }) {
   return (
@@ -13,7 +13,7 @@ function Encabezado({ children }: { children: React.ReactNode }) {
       <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#4b18a8] text-white">
         <GraduationCap className="h-7 w-7" aria-hidden="true" />
       </span>
-      <h1 className="mt-6 font-serif text-2xl font-black text-[#070b2f]">Curso CENI</h1>
+      <h1 className="mt-6 font-serif text-2xl font-black text-[#070b2f]">CENI-035</h1>
       {children}
     </div>
   );

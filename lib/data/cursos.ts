@@ -5,7 +5,7 @@ import { modulosDiplomado } from "./diplomado/modulos";
 export const CURSO_CENI: Curso = {
   id: "ceni",
   slug: "ceni",
-  titulo: "Curso CENI",
+  titulo: "CENI-035",
   subtitulo: "Certificación de Entornos Neuroinclusivos",
   descripcion:
     "Formación introductoria en neuroinclusión: comunicación neuroafirmativa, manejo de crisis sensoriales, diseño universal y preparación para la certificación CENI, con la NOM-035 integrada.",
@@ -19,7 +19,7 @@ export const CURSO_CENI: Curso = {
 export const CURSO_DIPLOMADO: Curso = {
   id: "diplomado",
   slug: "diplomado",
-  titulo: "Diplomado NOM-035 ND",
+  titulo: "Diplomado CENI-035",
   subtitulo: "NOM-035-STPS-2018 con enfoque de neurodivergencia",
   descripcion:
     "Formación profesional para implementar la NOM-035 de principio a fin con lente de neurodivergencia: factores de riesgo psicosocial, instrumentos y cálculo, ATS, inspección STPS, práctica consultiva y proyecto final.",
