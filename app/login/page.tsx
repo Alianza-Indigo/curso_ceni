@@ -2,7 +2,7 @@ import { signIn } from "@/auth";
 import { GraduationCap } from "lucide-react";
 import PasswordLoginForm from "@/components/PasswordLoginForm";
 
-export const metadata = { title: "Iniciar sesión · Academia CENI" };
+export const metadata = { title: "Iniciar sesión · Academia Índigo" };
 
 export default async function LoginPage({
   searchParams,
@@ -16,7 +16,7 @@ export default async function LoginPage({
       <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#4b18a8] text-white">
         <GraduationCap className="h-7 w-7" aria-hidden="true" />
       </span>
-      <h1 className="mt-6 font-serif text-3xl font-black text-[#070b2f]">Academia CENI</h1>
+      <h1 className="mt-6 font-serif text-3xl font-black text-[#070b2f]">Academia Índigo</h1>
       <p className="mt-2 text-sm text-[#6c6690]">
         Certificación de Entornos Neuroinclusivos · Alianza Índigo Neurodivergente A.C.
       </p>

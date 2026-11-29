@@ -3,7 +3,7 @@ import { buscarConstanciaPorFolio } from "@/lib/progreso-server";
 import { getCurso } from "@/lib/data/cursos";
 import { CheckCircle2, XCircle, GraduationCap } from "lucide-react";
 
-export const metadata = { title: "Verificar constancia · Academia CENI" };
+export const metadata = { title: "Verificar constancia · Academia Índigo" };
 
 export default async function VerificarFolioPage({
   params,
@@ -26,7 +26,7 @@ export default async function VerificarFolioPage({
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4b18a8] text-white">
           <GraduationCap className="h-5 w-5" />
         </span>
-        <span className="font-serif text-xl font-black text-[#070b2f]">Academia CENI</span>
+        <span className="font-serif text-xl font-black text-[#070b2f]">Academia Índigo</span>
       </div>
 
       <p className="mt-8 text-xs font-black uppercase tracking-wide text-[#dda632]">
@@ -94,7 +94,7 @@ export default async function VerificarFolioPage({
       )}
 
       <Link href="/" className="mt-8 inline-block text-xs font-black uppercase tracking-wide text-[#4b18a8] hover:underline">
-        Ir al Academia CENI
+        Ir al Academia Índigo
       </Link>
     </div>
   );
