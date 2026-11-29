@@ -14,6 +14,7 @@ export const CURSO_CENI: Curso = {
   dirigidoA: "Todo público y organizaciones",
   modulos: modulosCeni,
   tieneExamenFinal: true,
+  landing: "/curso-ceni-035",
 };
 
 export const CURSO_DIPLOMADO: Curso = {

@@ -8,13 +8,16 @@ import { aceptarInvitacion, obtenerInvitacionPorToken } from "@/lib/invitaciones
 import { MINUTOS_BLOQUEO_PASSWORD } from "@/lib/constantes";
 
 export async function signOutAction() {
-  // El parámetro `salir=1` le indica a la landing que active el blindaje del
-  // botón "Atrás" del navegador (evita volver al curso o al OAuth de Google).
-  await signOut({ redirectTo: "/?salir=1" });
+  // Las rutas privadas siguen protegidas por el proxy y Cache-Control: no-store.
+  await signOut({ redirectTo: "/" });
 }
 
 export async function signInGoogleAction() {
   await signIn("google", { redirectTo: "/" });
+}
+
+export async function signInGoogleCursoAction() {
+  await signIn("google", { redirectTo: "/ceni" });
 }
 
 export async function signInGoogleDiplomadoAction() {

@@ -3,7 +3,7 @@ import DiplomadoLanding from "@/components/DiplomadoLanding";
 import { modulosDiplomado } from "@/lib/data/diplomado/modulos";
 
 export const metadata = {
-  title: "Diplomado NOM-035 ND · Alianza Índigo",
+  title: "Diplomado CENI-035 · Alianza Índigo",
   description:
     "Formación profesional para implementar la NOM-035-STPS-2018 con enfoque de neurodivergencia: 23 módulos, 226 horas, constancia DC-3.",
 };

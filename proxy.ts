@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 
-const PUBLIC_PATHS = ["/", "/login", "/diplomado-nom035"];
+const PUBLIC_PATHS = ["/", "/login", "/curso-ceni-035", "/diplomado-nom035"];
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;

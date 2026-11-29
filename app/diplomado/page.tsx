@@ -6,7 +6,7 @@ import { obtenerProgreso } from "@/lib/progreso-server";
 import { accesoSinRestriccion } from "@/lib/curso-acceso";
 import { CheckCircle2, Circle, Clock, ArrowRight, Lock, ArrowLeft, Award } from "lucide-react";
 
-export const metadata = { title: "Diplomado NOM-035 ND · CENI" };
+export const metadata = { title: "Diplomado CENI-035 · CENI" };
 
 export default async function DiplomadoDashboard({
   searchParams,

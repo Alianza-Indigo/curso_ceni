@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { signInGoogleCursoAction } from "@/app/actions/auth";
 import LoginModal from "@/components/LoginModal";
 import {
   ArrowRight,
@@ -23,7 +25,7 @@ import {
   Brain,
 } from "lucide-react";
 
-const CENI_URL = "https://ceni.lat";
+const ACADEMIA_URL = "/";
 
 const NAV = [
   { label: "Inicio", href: "#inicio" },
@@ -43,7 +45,7 @@ const CHIPS = [
 
 const STATS = [
   { icon: GraduationCap, title: "10 MÓDULOS", sub: "Contenido completo y práctico" },
-  { icon: Clock, title: "+20 HORAS", sub: "De aprendizaje en línea" },
+  { icon: Clock, title: "17 HORAS", sub: "De aprendizaje en línea" },
   { icon: Target, title: "100% PRÁCTICO", sub: "Actividades, casos y herramientas" },
   { icon: FileCheck, title: "CONSTANCIA DC-3", sub: "Con valor curricular ante la STPS" },
   { icon: Award, title: "CERTIFICACIÓN CENI", sub: "Bronce, Plata u Oro según tu evaluación" },
@@ -96,24 +98,15 @@ const FAQS = [
   },
 ];
 
-export default function Landing() {
+export default function Landing({ autenticado }: { autenticado: boolean }) {
   const [open, setOpen] = useState(false);
-  const abrir = () => setOpen(true);
+  const router = useRouter();
+  const abrir = () => {
+    if (autenticado) router.push("/ceni");
+    else setOpen(true);
+  };
 
-  // Blindaje del botón "Atrás" tras cerrar sesión. El logout redirige a
-  // "/?salir=1"; en ese caso el historial detrás de esta landing contiene
-  // páginas del curso (ya sin sesión) y la pantalla de OAuth de Google. Sin
-  // esto, presionar "Atrás" volvería a esas entradas. Colocamos un estado
-  // centinela y, al presionar "Atrás", enviamos a la plataforma CENI —el mismo
-  // destino que el botón "Volver a CENI"—. Solo se activa después de cerrar
-  // sesión, para no alterar el "Atrás" de visitantes nuevos.
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("salir") !== "1") return;
-    window.history.replaceState(null, "", "/");
-    window.history.pushState(null, "", "/");
-    const alRegresar = () => window.location.replace(CENI_URL);
-    window.addEventListener("popstate", alRegresar);
-    return () => window.removeEventListener("popstate", alRegresar);
+  return () => window.removeEventListener("popstate", alRegresar);
   }, []);
 
   return (
@@ -146,11 +139,11 @@ export default function Landing() {
           </nav>
 
           <a
-            href={CENI_URL}
+            href={ACADEMIA_URL}
             className="ms-auto inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/25 px-3.5 text-sm font-bold text-white/85 transition-colors hover:bg-white/10 hover:text-white lg:ms-2"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Volver a CENI</span>
+            <span className="hidden sm:inline">Volver a la academia</span>
           </a>
 
           <button
@@ -158,7 +151,7 @@ export default function Landing() {
             onClick={abrir}
             className="inline-flex min-h-11 items-center rounded-xl bg-[#6d28d9] px-5 text-sm font-black text-white transition-colors hover:bg-[#5b21b6] lg:ms-2"
           >
-            Inscríbete ahora
+            Acceder al curso
           </button>
         </div>
       </header>
@@ -200,7 +193,7 @@ export default function Landing() {
                 onClick={abrir}
                 className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#6d28d9] px-6 py-3.5 text-sm font-black text-white transition-colors hover:bg-[#5b21b6]"
               >
-                Quiero inscribirme <ArrowRight className="h-4 w-4" />
+                Acceder al curso <ArrowRight className="h-4 w-4" />
               </button>
               <a
                 href="/landing/Temario_Curso_CENI.pdf"
@@ -443,7 +436,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <LoginModal open={open} onClose={() => setOpen(false)} />
+      <LoginModal open={open} onClose={() => setOpen(false)} action={signInGoogleCursoAction} />
     </div>
   );
 }

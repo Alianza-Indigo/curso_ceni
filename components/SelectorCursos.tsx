@@ -4,30 +4,36 @@ import { ArrowRight, Clock, GraduationCap, Layers, BadgeCheck } from "lucide-rea
 
 type CursoConProgreso = {
   curso: Curso;
-  completados: number;
+  completados?: number;
   total: number;
 };
 
-export default function SelectorCursos({ cursos }: { cursos: CursoConProgreso[] }) {
+export default function SelectorCursos({ cursos, autenticado }: { cursos: CursoConProgreso[]; autenticado: boolean }) {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <header className="text-center">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+      <header className="rounded-3xl bg-[linear-gradient(145deg,#070b2f,#351176)] px-6 py-10 text-white sm:px-10 sm:py-14">
         <p className="text-sm font-black uppercase tracking-wide text-[#dda632]">
           Alianza Índigo Neurodivergente A.C.
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-black text-[#070b2f]">Elige tu curso</h1>
-        <p className="mt-3 text-[#6c6690]">
-          Tu progreso se guarda por separado en cada curso.
-        </p>
+        <h1 className="mt-3 max-w-3xl font-serif text-4xl font-black leading-tight sm:text-5xl">Academia CENI-035</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/90">Formación en neuroinclusión, prevención de riesgos psicosociales y NOM-035. Elige el programa que se adapte a tus objetivos.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#programas" className="inline-flex min-h-12 items-center rounded-xl bg-white px-5 text-sm font-bold text-[#351176]">Explorar programas <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a>
+          {!autenticado && <Link href="/login" className="inline-flex min-h-12 items-center rounded-xl border border-white/50 px-5 text-sm font-bold text-white">Iniciar sesión</Link>}
+          <a href="https://ceni.lat" className="inline-flex min-h-12 items-center rounded-xl border border-white/50 px-5 text-sm font-bold text-white">Portal CENI</a>
+        </div>
       </header>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {cursos.map(({ curso, completados, total }) => {
+      <section id="programas" aria-labelledby="programas-titulo" className="mt-10 scroll-mt-24">
+        <h2 id="programas-titulo" className="font-serif text-3xl font-black text-[#070b2f]">Cursos y diplomados disponibles</h2>
+        <p className="mt-2 text-[#4a4568]">{autenticado ? "Tu progreso se guarda por separado en cada programa." : "Consulta el temario y los detalles de cada programa antes de acceder."}</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {cursos.map(({ curso, completados = 0, total }) => {
           const porcentaje = total > 0 ? Math.round((completados / total) * 100) : 0;
           return (
             <div key={curso.id} className="flex flex-col">
               <Link
-                href={`/${curso.slug}`}
+                href={autenticado ? `/${curso.slug}` : (curso.landing ?? `/login?callbackUrl=/${curso.slug}`)}
                 className="group flex flex-1 flex-col rounded-2xl border border-[#e5def4] bg-white p-7 shadow-sm transition-colors hover:border-[#4b18a8]"
               >
                 <div className="flex items-center gap-2">
@@ -36,9 +42,9 @@ export default function SelectorCursos({ cursos }: { cursos: CursoConProgreso[] 
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-serif text-2xl font-black text-[#070b2f] group-hover:text-[#4b18a8]">
+                <h3 className="mt-4 font-serif text-2xl font-black text-[#070b2f] group-hover:text-[#4b18a8]">
                   {curso.titulo}
-                </h2>
+                </h3>
                 {curso.subtitulo && (
                   <p className="mt-1 text-sm font-semibold text-[#4b18a8]">{curso.subtitulo}</p>
                 )}
@@ -56,7 +62,7 @@ export default function SelectorCursos({ cursos }: { cursos: CursoConProgreso[] 
                   </span>
                 </div>
 
-                <div className="mt-5">
+                {autenticado && <div className="mt-5">
                   <div className="h-2 w-full overflow-hidden rounded-full bg-[#f1f0f4]">
                     <div
                       className="h-full rounded-full bg-[#dda632]"
@@ -66,25 +72,26 @@ export default function SelectorCursos({ cursos }: { cursos: CursoConProgreso[] 
                   <p className="mt-2 text-xs font-bold text-[#6c6690]">
                     {completados} / {total} módulos aprobados
                   </p>
-                </div>
+                </div>}
 
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-black uppercase text-[#4b18a8]">
-                  {completados > 0 ? "Continuar" : "Entrar al curso"} <ArrowRight className="h-4 w-4" />
+                  {autenticado ? (completados > 0 ? "Continuar" : "Entrar al programa") : "Ver programa y temario"} <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
 
-              {curso.landing && (
+              {autenticado && curso.landing && (
                 <a
                   href={curso.landing}
                   className="mt-2 inline-flex items-center gap-1 self-start px-1 text-sm font-bold text-[#6c6690] hover:text-[#4b18a8] hover:underline"
                 >
-                  Ver presentación del curso <ArrowRight className="h-3.5 w-3.5" />
+                  Ver presentación del programa <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               )}
             </div>
           );
         })}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

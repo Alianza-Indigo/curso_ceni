@@ -42,9 +42,8 @@ export default function HeaderCurso({ usuario }: { usuario: Usuario }) {
     window.dispatchEvent(new Event(CALM_EVENT));
   }
 
-  // Las landings públicas traen su propio encabezado (la del diplomado también
-  // es visible con sesión, así que ahí nunca se muestra el header global).
-  if (pathname === "/diplomado-nom035" || (!usuario && pathname === "/")) return null;
+  // Las presentaciones de cada programa tienen su propio encabezado.
+  if (pathname === "/diplomado-nom035" || pathname === "/curso-ceni-035") return null;
 
   function navCls(activo: boolean) {
     return `whitespace-nowrap rounded-lg px-3 py-2 text-xs font-black uppercase tracking-wide ${
@@ -109,7 +108,7 @@ export default function HeaderCurso({ usuario }: { usuario: Usuario }) {
               CENI-035
             </span>
             <span className="hidden text-[10px] font-black uppercase tracking-wide text-[#6c6690] sm:block">
-              Certificación de Entornos Neuroinclusivos
+              Academia de formación neuroinclusiva
             </span>
           </span>
         </Link>

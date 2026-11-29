@@ -20,7 +20,7 @@ import {
   Brain,
 } from "lucide-react";
 
-const CENI_URL = "https://ceni.lat";
+const CENI_URL = "/";
 
 type ModuloResumen = { numero: number; titulo: string; duracion: string };
 
@@ -124,7 +124,7 @@ export default function DiplomadoLanding({
             className="ms-auto inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/25 px-3.5 text-sm font-bold text-white/85 transition-colors hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Volver a CENI</span>
+            <span className="hidden sm:inline">Volver a la academia</span>
           </a>
           <Cta autenticado={autenticado} abrir={abrir} className="inline-flex min-h-11 items-center rounded-xl bg-[#6d28d9] px-5 text-sm font-black text-white transition-colors hover:bg-[#5b21b6] lg:ms-2">
             {autenticado ? "Ir al diplomado" : "Accesar"}
@@ -314,7 +314,7 @@ export default function DiplomadoLanding({
             <Brain className="h-5 w-5 text-[#6d28d9]" /> Alianza Índigo Neurodivergente A.C.
           </p>
           <a href={CENI_URL} className="text-sm font-bold text-[#6d28d9] hover:underline">
-            ← Volver a ceni.lat
+            ← Volver a la academia
           </a>
         </div>
       </footer>
