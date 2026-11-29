@@ -105,7 +105,7 @@ export default function HeaderCurso({ usuario }: { usuario: Usuario }) {
           </span>
           <span className="leading-none">
             <span className="block font-serif text-2xl font-black text-[#070b2f]">
-              CENI-035
+              Academia CENI
             </span>
             <span className="hidden text-[10px] font-black uppercase tracking-wide text-[#6c6690] sm:block">
               Academia de formación neuroinclusiva

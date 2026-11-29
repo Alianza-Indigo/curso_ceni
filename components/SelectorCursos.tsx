@@ -15,8 +15,8 @@ export default function SelectorCursos({ cursos, autenticado }: { cursos: CursoC
         <p className="text-sm font-black uppercase tracking-wide text-[#dda632]">
           Alianza Índigo Neurodivergente A.C.
         </p>
-        <h1 className="mt-3 max-w-3xl font-serif text-4xl font-black leading-tight sm:text-5xl">Academia CENI-035</h1>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/90">Formación en neuroinclusión, prevención de riesgos psicosociales y NOM-035. Elige el programa que se adapte a tus objetivos.</p>
+        <h1 className="mt-3 max-w-3xl font-serif text-4xl font-black leading-tight sm:text-5xl">Academia CENI</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/90">Formación especializada en neurodivergencia, inclusión, accesibilidad y desarrollo profesional. Elige el programa que se adapte a tus objetivos.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#programas" className="inline-flex min-h-12 items-center rounded-xl bg-white px-5 text-sm font-bold text-[#351176]">Explorar programas <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a>
           {!autenticado && <Link href="/login" className="inline-flex min-h-12 items-center rounded-xl border border-white/50 px-5 text-sm font-bold text-white">Iniciar sesión</Link>}

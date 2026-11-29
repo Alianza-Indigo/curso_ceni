@@ -2,7 +2,7 @@ import { ShieldCheck } from "lucide-react";
 import AdminLoginForm from "@/components/AdminLoginForm";
 import { signInGoogleAdminAction } from "@/app/actions/admin-auth";
 
-export const metadata = { title: "Admin · CENI-035" };
+export const metadata = { title: "Admin · Academia CENI" };
 
 export default function AdminLoginPage() {
   return (
