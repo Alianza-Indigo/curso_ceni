@@ -106,9 +106,6 @@ export default function Landing({ autenticado }: { autenticado: boolean }) {
     else setOpen(true);
   };
 
-  return () => window.removeEventListener("popstate", alRegresar);
-  }, []);
-
   return (
     <div className="bg-white text-[#0e0a33]">
       {/* NAV */}
