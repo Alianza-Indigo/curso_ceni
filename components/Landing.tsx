@@ -23,7 +23,7 @@ import {
   Brain,
 } from "lucide-react";
 
-const CENI_URL = "https://ceni.alianzaindigo.org";
+const CENI_URL = "https://ceni.lat";
 
 const NAV = [
   { label: "Inicio", href: "#inicio" },

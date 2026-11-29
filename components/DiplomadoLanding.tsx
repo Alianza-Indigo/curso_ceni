@@ -20,7 +20,7 @@ import {
   Brain,
 } from "lucide-react";
 
-const CENI_URL = "https://ceni.alianzaindigo.org";
+const CENI_URL = "https://ceni.lat";
 
 type ModuloResumen = { numero: number; titulo: string; duracion: string };
 
@@ -314,7 +314,7 @@ export default function DiplomadoLanding({
             <Brain className="h-5 w-5 text-[#6d28d9]" /> Alianza Índigo Neurodivergente A.C.
           </p>
           <a href={CENI_URL} className="text-sm font-bold text-[#6d28d9] hover:underline">
-            ← Volver a ceni.alianzaindigo.org
+            ← Volver a ceni.lat
           </a>
         </div>
       </footer>
